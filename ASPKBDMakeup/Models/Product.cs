@@ -15,7 +15,7 @@
         public Category Categories { get; set; }
         public decimal Quantity { get; set; }
         public string MeasuringUnit { get; set; }
-        public string ExpiresAfter { get; set; }
+        public DateTime ExpiresAfter { get; set; }
         public decimal PromotionPercent { get; set; }
         public DateTime EndDate { get; set; }
         public DateTime RegisteredOn { get; set; }
