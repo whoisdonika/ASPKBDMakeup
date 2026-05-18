@@ -1,42 +1,40 @@
 ﻿@model ASPKBDMakeup.Models.Order
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Детайли за поръчка";
 }
 
-<h1>Details</h1>
 
-<div>
-    <h4>Order</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Products)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Products.Id)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Quantity)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Quantity)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Customers)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Customers.Id)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.RegisteredOn)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.RegisteredOn)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+<section class="details-hero">
+    <h1>Детайли</h1>
+</section>
+
+<section class="details-section">
+
+    <div class="details-card">
+
+        <div class="details-row">
+            <div class="label">Продукт</div>
+            <div class="value">@Model.Products?.Name</div>
+        </div>
+
+        <div class="details-row">
+            <div class="label">Количество</div>
+            <div class="value">@Model.Quantity</div>
+        </div>
+
+        <div class="details-row">
+            <div class="label">Клиент</div>
+            <div class="value">@Model.Customers?.UserName</div>
+        </div>
+
+        <div class="details-row">
+            <div class="label">Дата на поръчка</div>
+            <div class="value">@Model.RegisteredOn</div>
+        </div>
+
+        <a asp-action="Index" class="btn-back">← Назад</a>
+
+    </div>
+
+</section>

@@ -54,8 +54,9 @@ namespace ASPKBDMakeup.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Description,RegisteredOn")] ProductType productType)
+        public async Task<IActionResult> Create([Bind("Name,Description,RegisteredOn")] ProductType productType)
         {
+            productType.RegisteredOn = DateTime.Now;
             if (ModelState.IsValid)
             {
                 _context.Add(productType);

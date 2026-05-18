@@ -18,7 +18,12 @@ namespace ASPKBDMakeup.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult ForUs()
+        {
+            return View();
+        }
+
+        public IActionResult Contact()
         {
             return View();
         }

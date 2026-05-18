@@ -1,96 +1,144 @@
 ﻿@model ASPKBDMakeup.Models.Product
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Детайли";
+
+    var discountedPrice =
+        Model.Price - (Model.Price * Model.PromotionPercent / 100);
 }
 
-<h1>Details</h1>
 
-<div>
-    <h4>Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Brands)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Brands.Id)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Image)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Image)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Description)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Description)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ProductTypes)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ProductTypes.Id)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Categories)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Categories.Id)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Quantity)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Quantity)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MeasuringUnit)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MeasuringUnit)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ExpiresAfter)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ExpiresAfter)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PromotionPercent)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PromotionPercent)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.EndDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.EndDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.RegisteredOn)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.RegisteredOn)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+<section class="details-container">
+
+    <div class="details-card">
+
+        <div class="details-image">
+
+            <img src="@Model.Image" alt="@Model.Name" />
+
+            @if (Model.PromotionPercent > 0)
+            {
+                <div class="promo-badge">
+                    -@Model.PromotionPercent%
+                </div>
+            }
+
+        </div>
+
+        <div class="details-content">
+
+            <div class="product-category">
+                @Model.Categories.Name
+            </div>
+
+            <h1 class="product-title">
+                @Model.Name
+            </h1>
+
+            <div class="product-brand">
+                @Model.Brands.Name
+            </div>
+
+            <div class="price-section">
+
+                @if (Model.PromotionPercent > 0)
+                {
+                    <div class="old-price">
+                        @Model.Price EUR
+                    </div>
+
+                    <div class="new-price">
+                        @discountedPrice.ToString("F2") EUR
+                    </div>
+                }
+                else
+                {
+                    <div class="new-price">
+                        @Model.Price EUR
+                    </div>
+                }
+
+            </div>
+
+            <div class="description">
+                @Model.Description
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <div class="detail-label">
+                        Тип продукт
+                    </div>
+
+                    <div class="detail-value">
+                        @Model.ProductTypes.Name
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-label">
+                        Количество
+                    </div>
+
+                    <div class="detail-value">
+                        @Model.Quantity @Model.MeasuringUnit
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-label">
+                        Валидност
+                    </div>
+
+                    <div class="detail-value">
+                        @Model.ExpiresAfter месеца
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-label">
+                        Промоцията изтича
+                    </div>
+
+                    <div class="detail-value">
+                        @Model.EndDate.ToString("dd.MM.yyyy")
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <div class="detail-label">
+                        Добавен на
+                    </div>
+
+                    <div class="detail-value">
+                        @Model.RegisteredOn.ToString("dd.MM.yyyy")
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="action-buttons">
+
+                @if (User.IsInRole("Admin"))
+                {
+                     <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="luxury-btn edit-btn">
+                    РЕДАКТИРАЙ
+                </a>
+                }
+               
+
+                <a asp-action="Index"
+                   class="luxury-btn back-btn">
+                    ОБРАТНО
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

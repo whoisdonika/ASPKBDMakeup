@@ -1,46 +1,211 @@
 ﻿@model ASPKBDMakeup.Models.Order
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Create Order";
 }
 
-<h1>Create</h1>
+<style>
+    body {
+        background-color: #0f0f0f;
+        color: white;
+    }
 
-<h4>Order</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
+    .create-order-hero {
+        min-height: 40vh;
+        background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.78)), url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+        .create-order-hero h1 {
+            font-size: 68px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .create-order-hero p {
+            margin-top: 15px;
+            font-size: 20px;
+            color: #d6cfc7;
+            letter-spacing: 1px;
+        }
+
+    .create-order-section {
+        padding: 80px 8%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .create-order-card {
+        width: 100%;
+        max-width: 650px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(212,175,55,0.25);
+        border-radius: 28px;
+        padding: 45px;
+        box-shadow: 0 10px 40px rgba(212,175,55,0.08);
+        backdrop-filter: blur(8px);
+    }
+
+        .create-order-card h2 {
+            color: #d4af37;
+            font-size: 38px;
+            font-weight: 300;
+            margin-bottom: 35px;
+            letter-spacing: 3px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+    .form-group {
+        margin-bottom: 28px;
+    }
+
+    .control-label {
+        display: block;
+        margin-bottom: 10px;
+        color: #d4af37;
+        letter-spacing: 1px;
+        font-size: 15px;
+        text-transform: uppercase;
+    }
+
+    .form-control {
+        width: 100%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.12);
+        color: white;
+        padding: 15px;
+        border-radius: 16px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 12px rgba(212,175,55,0.4);
+            outline: none;
+            background: rgba(255,255,255,0.08);
+        }
+
+    select.form-control option {
+        background: #111;
+        color: white;
+    }
+
+    .text-danger {
+        color: #ff6b6b !important;
+        font-size: 14px;
+    }
+
+    .btn-create {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #d4af37;
+        background: transparent;
+        color: #d4af37;
+        border-radius: 18px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: 0.35s;
+        cursor: pointer;
+    }
+
+        .btn-create:hover {
+            background: #d4af37;
+            color: black;
+            transform: scale(1.02);
+        }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 25px;
+        color: #d4af37;
+        text-decoration: none;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+        .back-link:hover {
+            color: white;
+        }
+
+    footer {
+        background: black;
+        text-align: center;
+        padding: 25px;
+        color: #777;
+        letter-spacing: 2px;
+    }
+
+    @@media (max-width: 768px) {
+        .create-order-hero h1 {
+            font-size: 42px;
+        }
+
+        .create-order-card {
+            padding: 30px 20px;
+        }
+
+            .create-order-card h2 {
+                font-size: 28px;
+            }
+    }
+</style>
+
+<div class="create-order-hero">
+    <div>
+        <h1>Create Order</h1>
+        <p>Luxury beauty products delivered with elegance</p>
+    </div>
+</div>
+
+<div class="create-order-section">
+    <div class="create-order-card">
+
+        <h2>New Order</h2>
+
         <form asp-action="Create">
+
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
             <div class="form-group">
                 <label asp-for="ProductId" class="control-label"></label>
-                <select asp-for="ProductId" class ="form-control" asp-items="ViewBag.ProductId"></select>
+                <select asp-for="ProductId"
+                        class="form-control"
+                        asp-items="ViewBag.ProductId">
+                </select>
             </div>
+
             <div class="form-group">
                 <label asp-for="Quantity" class="control-label"></label>
                 <input asp-for="Quantity" class="form-control" />
                 <span asp-validation-for="Quantity" class="text-danger"></span>
             </div>
-           @*  <div class="form-group">
-                <label asp-for="CustomerId" class="control-label"></label>
-                <select asp-for="CustomerId" class ="form-control" asp-items="ViewBag.CustomerId"></select>
-            </div> *@
-            @* <div class="form-group">
-                <label asp-for="RegisteredOn" class="control-label"></label>
-                <input asp-for="RegisteredOn" class="form-control" />
-                <span asp-validation-for="RegisteredOn" class="text-danger"></span>
-            </div> *@
+
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Create Order" class="btn-create" />
             </div>
+
         </form>
+
+        <a asp-action="Index" class="back-link">
+            ← Back to Orders
+        </a>
+
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
